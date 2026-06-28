@@ -81,6 +81,15 @@ namespace CitySounds.Systems
             return pool != null && m_PoolPrefabs.TryGetValue(pool, out Entity e) ? e : Entity.Null;
         }
 
+        // User-facing volume multiplier (1f = baked baseline). Applied live to each source's
+        // EffectInstance.m_Intensity, so changing it never rebuilds the SFX prefabs.
+        private float m_VolumeScale = 1f;
+        public float VolumeScale
+        {
+            get => m_VolumeScale;
+            set => m_VolumeScale = math.max(0f, value);
+        }
+
         protected float MaxClipLength => m_MaxClipLength;
         protected abstract SFXConfig Config { get; }
         protected virtual int UpdateInterval => 1;

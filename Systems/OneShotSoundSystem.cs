@@ -67,7 +67,7 @@ namespace CitySounds.Systems
             {
                 m_Position  = position,
                 m_Rotation  = quaternion.identity,
-                m_Intensity = 1f
+                m_Intensity = VolumeScale
             });
             EntityManager.SetName(proxy, $"CitySounds_{Config.Name}_{(pool == DefaultPool ? "oneshot" : pool)}");
             sourceUpdate.Add(proxy, transform);

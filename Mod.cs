@@ -54,6 +54,18 @@ namespace CitySounds
             m_Setting.SetFireAlarmSoundCallback(f => m_FireAlarm.SetActivePool(f));
             m_Setting.SetTrainBrakingSoundCallback(f => m_TrainBraking.SetActivePool(f));
 
+            m_Setting.SetLevelCrossingVolumeCallback(s => m_LevelCrossing.VolumeScale = s);
+            m_Setting.SetFireAlarmVolumeCallback(s => m_FireAlarm.VolumeScale = s);
+            m_Setting.SetTrainDoorVolumeCallback(s => m_TrainDoor.VolumeScale = s);
+            m_Setting.SetTrainBrakingVolumeCallback(s => m_TrainBraking.VolumeScale = s);
+            m_Setting.SetCarHornVolumeCallback(s => m_CarHorn.VolumeScale = s);
+
+            m_LevelCrossing.VolumeScale = Setting.ToScale(m_Setting.LevelCrossingVolume);
+            m_FireAlarm.VolumeScale     = Setting.ToScale(m_Setting.FireAlarmVolume);
+            m_TrainDoor.VolumeScale     = Setting.ToScale(m_Setting.TrainDoorVolume);
+            m_TrainBraking.VolumeScale  = Setting.ToScale(m_Setting.TrainBrakingVolume);
+            m_CarHorn.VolumeScale       = Setting.ToScale(m_Setting.CarHornVolume);
+
             GameManager.instance.StartCoroutine(LoadAllClips());
         }
 
@@ -62,12 +74,25 @@ namespace CitySounds
             string baseDir = UnityEngine.Application.persistentDataPath;
             string newFile = Path.Combine(baseDir, "ModsSettings", "CitySounds", "CitySounds.coc");
             string oldFile = Path.Combine(baseDir, "ModsSettings", "AudioPlus", "AudioPlus.coc");
+            string marker  = Path.Combine(baseDir, "ModsSettings", "CitySounds", ".migrated");
 
-            if (!File.Exists(newFile) && File.Exists(oldFile))
+            if (File.Exists(marker)) return;
+
+            try
             {
-                log.Info($"Migrating settings from {oldFile} to {newFile}");
-                Directory.CreateDirectory(Path.GetDirectoryName(newFile));
-                File.Copy(oldFile, newFile);
+                if (!File.Exists(newFile) && File.Exists(oldFile))
+                {
+                    log.Info($"Migrating settings from {oldFile} to {newFile}");
+                    Directory.CreateDirectory(Path.GetDirectoryName(newFile));
+                    File.Copy(oldFile, newFile);
+                }
+
+                Directory.CreateDirectory(Path.GetDirectoryName(marker));
+                File.WriteAllText(marker, DateTime.UtcNow.ToString("o"));
+            }
+            catch (Exception e)
+            {
+                log.Warn($"Settings migration failed: {e.Message}");
             }
         }
 

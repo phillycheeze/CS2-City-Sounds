@@ -35,7 +35,6 @@ namespace CitySounds.Systems
                 ComponentType.Exclude<Deleted>(),
                 ComponentType.Exclude<Temp>()
             );
-            RequireForUpdate(m_Query);
         }
 
         protected override void OnUpdateSystem(SourceUpdateData sourceUpdate)

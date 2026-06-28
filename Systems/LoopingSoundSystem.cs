@@ -103,6 +103,7 @@ namespace CitySounds.Systems
         {
             [ReadOnly] public NativeHashMap<Entity, Entity> ProxyEntities;
             [ReadOnly] public NativeList<ActiveSource>      ActiveSources;
+            public float                                    VolumeScale;
             public ComponentLookup<EffectInstance>          EffectInstances;
 
             public void Execute()
@@ -115,7 +116,7 @@ namespace CitySounds.Systems
                         {
                             m_Position  = a.Transform.m_Position,
                             m_Rotation  = a.Transform.m_Rotation,
-                            m_Intensity = a.Intensity,
+                            m_Intensity = a.Intensity * VolumeScale,
                         };
                 }
             }
@@ -129,6 +130,7 @@ namespace CitySounds.Systems
             {
                 ProxyEntities   = m_ProxyEntities,
                 ActiveSources   = m_PendingActive,
+                VolumeScale     = VolumeScale,
                 EffectInstances = m_EffectInstanceLookup,
             };
 
@@ -162,7 +164,7 @@ namespace CitySounds.Systems
             {
                 m_Position = transform.m_Position,
                 m_Rotation = transform.m_Rotation,
-                m_Intensity = intensity
+                m_Intensity = intensity * VolumeScale
             });
         }
 

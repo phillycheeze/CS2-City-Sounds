@@ -103,9 +103,8 @@ namespace CitySounds.Systems
                 }
 
                 // About to depart, close the doors
-                uint leadFrames = (uint)math.ceil(kDoorCloseLeadFrames * m_SimulationSystem.selectedSpeed);
                 if (isBoarding && pt.m_DepartureFrame > simFrame
-                    && pt.m_DepartureFrame - simFrame <= leadFrames)
+                    && pt.m_DepartureFrame - simFrame <= kDoorCloseLeadFrames)
                 {
                     bool alreadyFired = m_CloseFiredForDeparture.TryGetValue(train, out uint firedFor)
                                         && firedFor == pt.m_DepartureFrame;
