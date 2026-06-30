@@ -155,7 +155,10 @@ namespace CitySounds.Systems
         private void UpdateSoundEffect(Entity key, Game.Objects.Transform transform, float intensity)
         {
             if (m_ProxyEntities.TryGetValue(key, out Entity proxy))
+            {
+                if (!EntityManager.Exists(proxy)) { m_ProxyEntities.Remove(key); return; }
                 SetEffectInstance(proxy, transform, intensity);
+            }
         }
 
         private void SetEffectInstance(Entity proxy, Game.Objects.Transform transform, float intensity = 1f)
@@ -172,9 +175,17 @@ namespace CitySounds.Systems
         {
             if (m_ProxyEntities.TryGetValue(key, out Entity existing))
             {
-                // Refresh prefab ref in case the active pool changed since this proxy was created.
-                EntityManager.SetComponentData(existing, new PrefabRef { m_Prefab = SFXPrefabEntity });
-                return existing;
+                if (!EntityManager.Exists(existing))
+                {
+                    m_ProxyEntities.Remove(key);
+                    // fall through to recreate
+                }
+                else
+                {
+                    // Refresh prefab ref in case the active pool changed since this proxy was created.
+                    EntityManager.SetComponentData(existing, new PrefabRef { m_Prefab = SFXPrefabEntity });
+                    return existing;
+                }
             }
 
             Entity proxy = EntityManager.CreateEntity();

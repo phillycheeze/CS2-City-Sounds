@@ -26,6 +26,7 @@ namespace CitySounds
         private TrainDoorSoundSystem m_TrainDoor;
         private TrainBrakingSoundSystem m_TrainBraking;
         private CarHornSoundSystem m_CarHorn;
+        private WindTurbineSoundSystem m_WindTurbine;
 
         public void OnLoad(UpdateSystem updateSystem)
         {
@@ -49,6 +50,7 @@ namespace CitySounds
             m_TrainDoor     = Register<TrainDoorSoundSystem>(updateSystem);
             m_TrainBraking  = Register<TrainBrakingSoundSystem>(updateSystem);
             m_CarHorn       = Register<CarHornSoundSystem>(updateSystem);
+            m_WindTurbine   = Register<WindTurbineSoundSystem>(updateSystem);
 
             m_Setting.SetLevelCrossingSoundCallback(f => m_LevelCrossing.SetActivePool(f));
             m_Setting.SetFireAlarmSoundCallback(f => m_FireAlarm.SetActivePool(f));
@@ -59,12 +61,14 @@ namespace CitySounds
             m_Setting.SetTrainDoorVolumeCallback(s => m_TrainDoor.VolumeScale = s);
             m_Setting.SetTrainBrakingVolumeCallback(s => m_TrainBraking.VolumeScale = s);
             m_Setting.SetCarHornVolumeCallback(s => m_CarHorn.VolumeScale = s);
+            m_Setting.SetWindTurbineVolumeCallback(s => m_WindTurbine.VolumeScale = s);
 
             m_LevelCrossing.VolumeScale = Setting.ToScale(m_Setting.LevelCrossingVolume);
             m_FireAlarm.VolumeScale     = Setting.ToScale(m_Setting.FireAlarmVolume);
             m_TrainDoor.VolumeScale     = Setting.ToScale(m_Setting.TrainDoorVolume);
             m_TrainBraking.VolumeScale  = Setting.ToScale(m_Setting.TrainBrakingVolume);
             m_CarHorn.VolumeScale       = Setting.ToScale(m_Setting.CarHornVolume);
+            m_WindTurbine.VolumeScale   = Setting.ToScale(m_Setting.WindTurbineVolume);
 
             GameManager.instance.StartCoroutine(LoadAllClips());
         }
@@ -142,6 +146,12 @@ namespace CitySounds
                 { TrainDoorSoundSystem.PoolOpen,  ResolvePool("TrainDoors", new[] { "door_open_default.ogg"  }) },
                 { TrainDoorSoundSystem.PoolClose, ResolvePool("TrainDoors", new[] { "door_close_default.ogg" }) },
             }, activePool: TrainDoorSoundSystem.PoolOpen);
+
+            // Wind turbines aren't user-selectable: single fixed pool.
+            m_WindTurbine.SetClipPools(new Dictionary<string, AudioClip[]>
+            {
+                { "default", ResolvePool("WindTurbine", new[] { "turbine_default.ogg" }) },
+            }, activePool: "default");
 
             // Car horns aren't user-selectable: fixed per-vehicle-type pools, no switching for now.
             m_CarHorn.SetClipPools(new Dictionary<string, AudioClip[]>

@@ -42,7 +42,7 @@ being a hobbyist developer in this context (even though I'm a software engineer 
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.2.0" />
+	<ModVersion Value="1.3.0" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.6.*" />
 	<!--Dependency for the mod, can be set multiple times-->
@@ -51,7 +51,8 @@ being a hobbyist developer in this context (even though I'm a software engineer 
 	<RequiredDLC Value="" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<ChangeLog>
-- Individual volume sliders
+- Added Wind Turbine sound effect (dynamic based on efficiency/speed)
+- Fixed NullReference bug where purged entities aren't cleared from cache quick enough
 	</ChangeLog>
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
 	<ExternalLink Type="github" Url="https://github.com/phillycheeze/CS2-City-Sounds" />
