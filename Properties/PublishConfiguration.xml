@@ -36,7 +36,12 @@ being a hobbyist developer in this context (even though I'm a software engineer 
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
 	<!--Screenshot, can be set multiple times-->
-	<Screenshot Value="" />
+	<Screenshot Value="Properties/Screenshots/02.png" />
+	<Screenshot Value="Properties/Screenshots/03.png" />
+	<Screenshot Value="Properties/Screenshots/04.png" />
+	<Screenshot Value="Properties/Screenshots/05.png" />
+	<Screenshot Value="Properties/Screenshots/06.jpg" />
+	<Screenshot Value="Properties/Screenshots/07.jpg" />
 	<!--Tag, can be set multiple times-->
 	<Tag Value="Code Mod" />
 	<!--Link to the forum post where the mod can be discussed-->
