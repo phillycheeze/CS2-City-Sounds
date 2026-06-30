@@ -116,12 +116,14 @@ namespace CitySounds
         private Action<float> m_OnTrainDoorVolumeChanged;
         private Action<float> m_OnTrainBrakingVolumeChanged;
         private Action<float> m_OnCarHornVolumeChanged;
+        private Action<float> m_OnWindTurbineVolumeChanged;
 
         public void SetLevelCrossingVolumeCallback(Action<float> cb) => m_OnLevelCrossingVolumeChanged = cb;
         public void SetFireAlarmVolumeCallback(Action<float> cb)     => m_OnFireAlarmVolumeChanged = cb;
         public void SetTrainDoorVolumeCallback(Action<float> cb)     => m_OnTrainDoorVolumeChanged = cb;
         public void SetTrainBrakingVolumeCallback(Action<float> cb)  => m_OnTrainBrakingVolumeChanged = cb;
         public void SetCarHornVolumeCallback(Action<float> cb)       => m_OnCarHornVolumeChanged = cb;
+        public void SetWindTurbineVolumeCallback(Action<float> cb)   => m_OnWindTurbineVolumeChanged = cb;
 
         // Converts a stored percent (0..200) into a 0..2 volume scale factor.
         public static float ToScale(int percent) => percent / 100f;
@@ -131,6 +133,7 @@ namespace CitySounds
         private int m_TrainDoorVolume     = 100;
         private int m_TrainBrakingVolume  = 100;
         private int m_CarHornVolume       = 100;
+        private int m_WindTurbineVolume   = 100;
 
         [SettingsUISection(kVolumeSection, kVolumeGroup)]
         [SettingsUISlider(min = 0, max = 200, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
@@ -172,6 +175,14 @@ namespace CitySounds
             set { m_CarHornVolume = value; m_OnCarHornVolumeChanged?.Invoke(ToScale(value)); }
         }
 
+        [SettingsUISection(kVolumeSection, kVolumeGroup)]
+        [SettingsUISlider(min = 0, max = 200, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
+        public int WindTurbineVolume
+        {
+            get => m_WindTurbineVolume;
+            set { m_WindTurbineVolume = value; m_OnWindTurbineVolumeChanged?.Invoke(ToScale(value)); }
+        }
+
         public override void SetDefaults()
         {
             m_LevelCrossingSound = SoundPresets.Default.LevelCrossing;
@@ -183,6 +194,7 @@ namespace CitySounds
             m_TrainDoorVolume     = 100;
             m_TrainBrakingVolume  = 100;
             m_CarHornVolume       = 100;
+            m_WindTurbineVolume   = 100;
         }
     }
 
@@ -235,6 +247,9 @@ namespace CitySounds
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CarHornVolume)), "Car Horns" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.CarHornVolume)), "Volume of vehicle horns, as a percentage of its default (100% = default)" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.WindTurbineVolume)), "Wind Turbines" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.WindTurbineVolume)), "Volume of wind turbine ambient sound, as a percentage of its default (100% = default)" },
             };
         }
 
